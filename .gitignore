@@ -4,3 +4,4 @@ __pycache__/
 data/*.db
 data/*.db-*
 .pytest_cache/
+node_modules/

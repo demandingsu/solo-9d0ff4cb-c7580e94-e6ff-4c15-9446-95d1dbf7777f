@@ -9,4 +9,9 @@ services:
     environment:
       DATABASE: /data/meet.db
       SECRET_KEY: change-me-in-production
+      # 演示慢网：记分回执人为延迟 3 秒，叫号页可看到“预计下一跳 + 预填续交”
+      # 正常使用时改为 0 即可关闭延迟
+      SCORE_DELAY_MS: "3000"
+      # 页面等待首笔回执的超时（需大于上面的延迟），超时暂停续交并提示核对流水
+      RECEIPT_TIMEOUT_MS: "10000"
     restart: unless-stopped

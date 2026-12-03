@@ -28,7 +28,26 @@ CREATE TABLE IF NOT EXISTS attempt (
     height_id  INTEGER NOT NULL REFERENCES height(id),
     result     TEXT NOT NULL CHECK (result IN ('clear', 'fail', 'pass'))
 );
+CREATE TABLE IF NOT EXISTS meta (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
 """
+
+
+def get_meet_id(db):
+    """当前场次号。清空重开/重新录入都会 +1，用于退回旧场的在途记分。"""
+    row = db.execute("SELECT value FROM meta WHERE key = 'meet_id'").fetchone()
+    return int(row["value"]) if row else 1
+
+
+def bump_meet(db):
+    """开启新一场：场次号 +1（须在写事务内调用）。"""
+    db.execute("INSERT OR IGNORE INTO meta(key, value) VALUES ('meet_id', '1')")
+    db.execute(
+        "UPDATE meta SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT)"
+        " WHERE key = 'meet_id'"
+    )
 
 
 def get_db():
@@ -57,6 +76,9 @@ def init_db(app):
     with app.app_context():
         db = get_db()
         db.executescript(SCHEMA)
+        db.execute(
+            "INSERT OR IGNORE INTO meta(key, value) VALUES ('meet_id', '1')"
+        )
 
 
 def begin_immediate():
@@ -89,6 +111,7 @@ def replace_roster(db, names, height_values):
     db.execute("DELETE FROM athlete")
     db.execute("DELETE FROM height")
     _reset_autoincrement(db)
+    bump_meet(db)  # 重新录入即新一场，旧场在途记分一律退回
     db.executemany(
         "INSERT INTO athlete(name, ord) VALUES (?, ?)",
         [(n, i) for i, n in enumerate(names)],
@@ -104,6 +127,7 @@ def wipe_all(db):
     db.execute("DELETE FROM athlete")
     db.execute("DELETE FROM height")
     _reset_autoincrement(db)
+    bump_meet(db)  # 清空重开即新一场：即使笔号/编号相同，旧场在途记分也退回
 
 
 def _reset_autoincrement(db):

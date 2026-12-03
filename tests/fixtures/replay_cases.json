@@ -1,0 +1,1430 @@
+[
+ {
+  "athletes": [
+   {
+    "id": 1,
+    "name": "选手1",
+    "ord": 0
+   }
+  ],
+  "heights": [
+   {
+    "id": 10,
+    "value": 120.0,
+    "ord": 0
+   }
+  ],
+  "attempts": [
+   {
+    "seq": 1,
+    "athlete_id": 1,
+    "height_id": 10,
+    "result": "clear"
+   }
+  ],
+  "prefixes": [
+   {
+    "seq": 1,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0
+    },
+    "alive": [
+     1
+    ]
+   },
+   {
+    "seq": 2,
+    "finished": true,
+    "current": null,
+    "strike": {
+     "1": 0
+    },
+    "alive": [
+     1
+    ]
+   },
+   {
+    "seq": 2,
+    "finished": true,
+    "current": null,
+    "strike": {
+     "1": 0
+    },
+    "alive": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "athletes": [
+   {
+    "id": 1,
+    "name": "选手1",
+    "ord": 0
+   },
+   {
+    "id": 2,
+    "name": "选手2",
+    "ord": 1
+   }
+  ],
+  "heights": [
+   {
+    "id": 10,
+    "value": 120.0,
+    "ord": 0
+   },
+   {
+    "id": 20,
+    "value": 125.0,
+    "ord": 1
+   }
+  ],
+  "attempts": [
+   {
+    "seq": 1,
+    "athlete_id": 1,
+    "height_id": 10,
+    "result": "clear"
+   },
+   {
+    "seq": 2,
+    "athlete_id": 2,
+    "height_id": 10,
+    "result": "clear"
+   },
+   {
+    "seq": 3,
+    "athlete_id": 1,
+    "height_id": 20,
+    "result": "fail"
+   },
+   {
+    "seq": 4,
+    "athlete_id": 1,
+    "height_id": 20,
+    "result": "fail"
+   },
+   {
+    "seq": 5,
+    "athlete_id": 1,
+    "height_id": 20,
+    "result": "fail"
+   },
+   {
+    "seq": 6,
+    "athlete_id": 2,
+    "height_id": 20,
+    "result": "clear"
+   }
+  ],
+  "prefixes": [
+   {
+    "seq": 1,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 3,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 0,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 4,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 1,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 5,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 2,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 6,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 3,
+     "2": 0
+    },
+    "alive": [
+     2
+    ]
+   },
+   {
+    "seq": 7,
+    "finished": true,
+    "current": null,
+    "strike": {
+     "1": 3,
+     "2": 0
+    },
+    "alive": [
+     2
+    ]
+   },
+   {
+    "seq": 7,
+    "finished": true,
+    "current": null,
+    "strike": {
+     "1": 3,
+     "2": 0
+    },
+    "alive": [
+     2
+    ]
+   }
+  ]
+ },
+ {
+  "athletes": [
+   {
+    "id": 1,
+    "name": "选手1",
+    "ord": 0
+   },
+   {
+    "id": 2,
+    "name": "选手2",
+    "ord": 1
+   },
+   {
+    "id": 3,
+    "name": "选手3",
+    "ord": 2
+   }
+  ],
+  "heights": [
+   {
+    "id": 10,
+    "value": 120.0,
+    "ord": 0
+   },
+   {
+    "id": 20,
+    "value": 125.0,
+    "ord": 1
+   },
+   {
+    "id": 30,
+    "value": 130.0,
+    "ord": 2
+   }
+  ],
+  "attempts": [
+   {
+    "seq": 1,
+    "athlete_id": 1,
+    "height_id": 10,
+    "result": "pass"
+   },
+   {
+    "seq": 2,
+    "athlete_id": 2,
+    "height_id": 10,
+    "result": "fail"
+   },
+   {
+    "seq": 3,
+    "athlete_id": 2,
+    "height_id": 10,
+    "result": "clear"
+   },
+   {
+    "seq": 4,
+    "athlete_id": 3,
+    "height_id": 10,
+    "result": "clear"
+   },
+   {
+    "seq": 5,
+    "athlete_id": 1,
+    "height_id": 20,
+    "result": "pass"
+   },
+   {
+    "seq": 6,
+    "athlete_id": 2,
+    "height_id": 20,
+    "result": "pass"
+   },
+   {
+    "seq": 7,
+    "athlete_id": 3,
+    "height_id": 20,
+    "result": "fail"
+   },
+   {
+    "seq": 8,
+    "athlete_id": 3,
+    "height_id": 20,
+    "result": "fail"
+   },
+   {
+    "seq": 9,
+    "athlete_id": 3,
+    "height_id": 20,
+    "result": "pass"
+   },
+   {
+    "seq": 10,
+    "athlete_id": 1,
+    "height_id": 30,
+    "result": "pass"
+   },
+   {
+    "seq": 11,
+    "athlete_id": 2,
+    "height_id": 30,
+    "result": "pass"
+   },
+   {
+    "seq": 12,
+    "athlete_id": 3,
+    "height_id": 30,
+    "result": "clear"
+   }
+  ],
+  "prefixes": [
+   {
+    "seq": 1,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 1,
+     "3": 0
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 4,
+    "finished": false,
+    "current": {
+     "athlete_id": 3,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 5,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 6,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 7,
+    "finished": false,
+    "current": {
+     "athlete_id": 3,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 8,
+    "finished": false,
+    "current": {
+     "athlete_id": 3,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 1
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 9,
+    "finished": false,
+    "current": {
+     "athlete_id": 3,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 2
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 10,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 30
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 2
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 11,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 30
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 2
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 12,
+    "finished": false,
+    "current": {
+     "athlete_id": 3,
+     "height_id": 30
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 2
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 13,
+    "finished": true,
+    "current": null,
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 13,
+    "finished": true,
+    "current": null,
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0
+    },
+    "alive": [
+     1,
+     2,
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "athletes": [
+   {
+    "id": 1,
+    "name": "选手1",
+    "ord": 0
+   },
+   {
+    "id": 2,
+    "name": "选手2",
+    "ord": 1
+   },
+   {
+    "id": 3,
+    "name": "选手3",
+    "ord": 2
+   },
+   {
+    "id": 4,
+    "name": "选手4",
+    "ord": 3
+   }
+  ],
+  "heights": [
+   {
+    "id": 10,
+    "value": 120.0,
+    "ord": 0
+   },
+   {
+    "id": 20,
+    "value": 125.0,
+    "ord": 1
+   }
+  ],
+  "attempts": [
+   {
+    "seq": 1,
+    "athlete_id": 1,
+    "height_id": 10,
+    "result": "pass"
+   },
+   {
+    "seq": 2,
+    "athlete_id": 2,
+    "height_id": 10,
+    "result": "fail"
+   },
+   {
+    "seq": 3,
+    "athlete_id": 2,
+    "height_id": 10,
+    "result": "fail"
+   },
+   {
+    "seq": 4,
+    "athlete_id": 2,
+    "height_id": 10,
+    "result": "clear"
+   },
+   {
+    "seq": 5,
+    "athlete_id": 3,
+    "height_id": 10,
+    "result": "pass"
+   },
+   {
+    "seq": 6,
+    "athlete_id": 4,
+    "height_id": 10,
+    "result": "fail"
+   },
+   {
+    "seq": 7,
+    "athlete_id": 4,
+    "height_id": 10,
+    "result": "pass"
+   },
+   {
+    "seq": 8,
+    "athlete_id": 1,
+    "height_id": 20,
+    "result": "fail"
+   },
+   {
+    "seq": 9,
+    "athlete_id": 1,
+    "height_id": 20,
+    "result": "pass"
+   },
+   {
+    "seq": 10,
+    "athlete_id": 2,
+    "height_id": 20,
+    "result": "clear"
+   },
+   {
+    "seq": 11,
+    "athlete_id": 3,
+    "height_id": 20,
+    "result": "pass"
+   },
+   {
+    "seq": 12,
+    "athlete_id": 4,
+    "height_id": 20,
+    "result": "fail"
+   },
+   {
+    "seq": 13,
+    "athlete_id": 4,
+    "height_id": 20,
+    "result": "clear"
+   }
+  ],
+  "prefixes": [
+   {
+    "seq": 1,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 2,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 1,
+     "3": 0,
+     "4": 0
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 2,
+     "3": 0,
+     "4": 0
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 5,
+    "finished": false,
+    "current": {
+     "athlete_id": 3,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 6,
+    "finished": false,
+    "current": {
+     "athlete_id": 4,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 7,
+    "finished": false,
+    "current": {
+     "athlete_id": 4,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 8,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 9,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 10,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 11,
+    "finished": false,
+    "current": {
+     "athlete_id": 3,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 12,
+    "finished": false,
+    "current": {
+     "athlete_id": 4,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 1
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 13,
+    "finished": false,
+    "current": {
+     "athlete_id": 4,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 2
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 14,
+    "finished": true,
+    "current": null,
+    "strike": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "seq": 14,
+    "finished": true,
+    "current": null,
+    "strike": {
+     "1": 1,
+     "2": 0,
+     "3": 0,
+     "4": 0
+    },
+    "alive": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "athletes": [
+   {
+    "id": 1,
+    "name": "选手1",
+    "ord": 0
+   },
+   {
+    "id": 2,
+    "name": "选手2",
+    "ord": 1
+   }
+  ],
+  "heights": [
+   {
+    "id": 10,
+    "value": 120.0,
+    "ord": 0
+   },
+   {
+    "id": 20,
+    "value": 125.0,
+    "ord": 1
+   },
+   {
+    "id": 30,
+    "value": 130.0,
+    "ord": 2
+   },
+   {
+    "id": 40,
+    "value": 135.0,
+    "ord": 3
+   }
+  ],
+  "attempts": [
+   {
+    "seq": 1,
+    "athlete_id": 1,
+    "height_id": 10,
+    "result": "fail"
+   },
+   {
+    "seq": 2,
+    "athlete_id": 1,
+    "height_id": 10,
+    "result": "pass"
+   },
+   {
+    "seq": 3,
+    "athlete_id": 2,
+    "height_id": 10,
+    "result": "fail"
+   },
+   {
+    "seq": 4,
+    "athlete_id": 2,
+    "height_id": 10,
+    "result": "clear"
+   },
+   {
+    "seq": 5,
+    "athlete_id": 1,
+    "height_id": 20,
+    "result": "fail"
+   },
+   {
+    "seq": 6,
+    "athlete_id": 1,
+    "height_id": 20,
+    "result": "clear"
+   },
+   {
+    "seq": 7,
+    "athlete_id": 2,
+    "height_id": 20,
+    "result": "pass"
+   },
+   {
+    "seq": 8,
+    "athlete_id": 1,
+    "height_id": 30,
+    "result": "fail"
+   },
+   {
+    "seq": 9,
+    "athlete_id": 1,
+    "height_id": 30,
+    "result": "clear"
+   },
+   {
+    "seq": 10,
+    "athlete_id": 2,
+    "height_id": 30,
+    "result": "fail"
+   },
+   {
+    "seq": 11,
+    "athlete_id": 2,
+    "height_id": 30,
+    "result": "fail"
+   },
+   {
+    "seq": 12,
+    "athlete_id": 2,
+    "height_id": 30,
+    "result": "pass"
+   },
+   {
+    "seq": 13,
+    "athlete_id": 1,
+    "height_id": 40,
+    "result": "fail"
+   },
+   {
+    "seq": 14,
+    "athlete_id": 1,
+    "height_id": 40,
+    "result": "fail"
+   },
+   {
+    "seq": 15,
+    "athlete_id": 1,
+    "height_id": 40,
+    "result": "fail"
+   },
+   {
+    "seq": 16,
+    "athlete_id": 2,
+    "height_id": 40,
+    "result": "fail"
+   }
+  ],
+  "prefixes": [
+   {
+    "seq": 1,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 0,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 1,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 3,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 1,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 4,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 10
+    },
+    "strike": {
+     "1": 1,
+     "2": 1
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 5,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 1,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 6,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 2,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 7,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 20
+    },
+    "strike": {
+     "1": 0,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 8,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 30
+    },
+    "strike": {
+     "1": 0,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 9,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 30
+    },
+    "strike": {
+     "1": 1,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 10,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 30
+    },
+    "strike": {
+     "1": 0,
+     "2": 0
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 11,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 30
+    },
+    "strike": {
+     "1": 0,
+     "2": 1
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 12,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 30
+    },
+    "strike": {
+     "1": 0,
+     "2": 2
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 13,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 40
+    },
+    "strike": {
+     "1": 0,
+     "2": 2
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 14,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 40
+    },
+    "strike": {
+     "1": 1,
+     "2": 2
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 15,
+    "finished": false,
+    "current": {
+     "athlete_id": 1,
+     "height_id": 40
+    },
+    "strike": {
+     "1": 2,
+     "2": 2
+    },
+    "alive": [
+     1,
+     2
+    ]
+   },
+   {
+    "seq": 16,
+    "finished": false,
+    "current": {
+     "athlete_id": 2,
+     "height_id": 40
+    },
+    "strike": {
+     "1": 3,
+     "2": 2
+    },
+    "alive": [
+     2
+    ]
+   },
+   {
+    "seq": 17,
+    "finished": true,
+    "current": null,
+    "strike": {
+     "1": 3,
+     "2": 3
+    },
+    "alive": []
+   },
+   {
+    "seq": 17,
+    "finished": true,
+    "current": null,
+    "strike": {
+     "1": 3,
+     "2": 3
+    },
+    "alive": []
+   }
+  ]
+ }
+]

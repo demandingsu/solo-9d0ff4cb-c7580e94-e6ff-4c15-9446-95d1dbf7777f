@@ -4,16 +4,24 @@
   GET  /            叫号台主页（显示当前姓名/高度、记分按钮、改判区、赛况）
   GET  /setup       录入选手名单与横杆高度
   POST /setup       保存（已有试跳记录时禁止）
-  POST /score       裁判记分：过杆/失败/免跳
+  POST /score       裁判记分（表单，无 JS 兜底）：过杆/失败/免跳
+  POST /api/score   裁判记分（JSON 回执）：场次+笔号+选手+杆高全吻合才入账
   POST /correct     改判旧记录（冲突则指出第一条冲突，赛况照旧）
-  POST /reset       清空全部数据
-  GET  /api/state   当前赛况 JSON（供页面轮询）
+  POST /reset       清空全部数据（场次号 +1，旧场在途记分一律退回）
+  GET  /api/state   当前赛况 JSON（供页面轮询与本地重放）
+
+慢网连续记分：
+  叫号页点击结果后立即按本页赛况本地重放，显示预计下一跳；首笔回执未到前
+  可预填一笔，回执确认入账后才续交；回执超时则暂停续交并提示到流水核对。
+  服务端按写入时的叫号核对场次/笔号/选手/杆高，全部吻合才记分。
+  环境变量 SCORE_DELAY_MS 可人为延迟 /api/score 回执，用于演示慢网预填。
 """
 
 from __future__ import annotations
 
 import os
 import sqlite3
+import time
 
 from flask import (
     Flask,
@@ -35,6 +43,12 @@ def create_app(database=None):
         "DATABASE", os.path.join(app.instance_path, "meet.db")
     )
     app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-change-me")
+    # 人为延迟记分回执的毫秒数（演示慢网下的预填/续交），默认 0
+    app.config["SCORE_DELAY_MS"] = int(os.environ.get("SCORE_DELAY_MS", "0"))
+    # 页面等待首笔回执的超时（毫秒），超时即暂停续交并提示核对流水
+    app.config["RECEIPT_TIMEOUT_MS"] = int(
+        os.environ.get("RECEIPT_TIMEOUT_MS", "10000")
+    )
     os.makedirs(os.path.dirname(app.config["DATABASE"]), exist_ok=True)
 
     app.teardown_appcontext(dbmod.close_db)
@@ -69,6 +83,48 @@ def create_app(database=None):
             "grid": grid,
             "current": current,
             "ready": bool(athletes and heights),
+            "meet_id": dbmod.get_meet_id(db),
+        }
+
+    def state_json(st):
+        """供 /api/state、/api/score 回执与主页内嵌使用的完整赛况。
+
+        含名单/高度/流水，页面据此在本地重放规则、预测下一跳。
+        """
+        rep = st["replay"]
+        cur = rep["current"]
+        return {
+            "ready": st["ready"],
+            "finished": rep["finished"],
+            "meet_id": st["meet_id"],
+            "seq": rep["seq"],
+            "current": None
+            if cur is None
+            else {
+                "athlete_id": cur.athlete_id,
+                "height_id": cur.height_id,
+                "athlete": st["a_map"][cur.athlete_id]["name"],
+                "height": st["h_map"][cur.height_id]["value"],
+            },
+            "strike": st["replay"]["strike"],
+            "alive": sorted(rep["alive"]),
+            "athletes": [
+                {"id": a["id"], "name": a["name"], "ord": a["ord"]}
+                for a in st["athletes"]
+            ],
+            "heights": [
+                {"id": h["id"], "value": h["value"], "ord": h["ord"]}
+                for h in st["heights"]
+            ],
+            "attempts": [
+                {
+                    "seq": a["seq"],
+                    "athlete_id": a["athlete_id"],
+                    "height_id": a["height_id"],
+                    "result": a["result"],
+                }
+                for a in st["attempts"]
+            ],
         }
 
     # ---------- 页面 ----------
@@ -76,7 +132,13 @@ def create_app(database=None):
     @app.route("/")
     def index():
         st = build_state()
-        return render_template("index.html", st=st, labels=RESULT_LABELS)
+        return render_template(
+            "index.html",
+            st=st,
+            labels=RESULT_LABELS,
+            st_json=state_json(st),
+            receipt_timeout_ms=app.config["RECEIPT_TIMEOUT_MS"],
+        )
 
     @app.route("/setup", methods=["GET", "POST"])
     def setup():
@@ -114,36 +176,91 @@ def create_app(database=None):
 
     @app.route("/score", methods=["POST"])
     def score():
+        meet_id = _to_int(request.form.get("meet_id"))
         seq = _to_int(request.form.get("seq"))
         aid = _to_int(request.form.get("athlete_id"))
         hid = _to_int(request.form.get("height_id"))
         result = request.form.get("result", "")
-        if result not in RESULTS:
-            flash("无效的试跳结果", "error")
-            return redirect(url_for("index"))
+        ok, reason = _record_score(meet_id, seq, aid, hid, result)
+        if ok:
+            flash(
+                "已记录：%s —— %s" % (_call_desc(aid, hid), RESULT_LABELS[result]),
+                "ok",
+            )
+        else:
+            flash(reason, "error")
+        return redirect(url_for("index"))
 
+    @app.route("/api/score", methods=["POST"])
+    def api_score():
+        """记分并返回 JSON 回执：确认入账或说明拒因，并附最新赛况。
+
+        慢网演示：SCORE_DELAY_MS>0 时先睡眠再处理，模拟回执延迟。
+        """
+        delay_ms = app.config["SCORE_DELAY_MS"]
+        if delay_ms > 0:
+            time.sleep(delay_ms / 1000.0)  # 在拿写锁之前睡眠，模拟网络而非占锁
+
+        payload = request.get_json(silent=True) or request.form
+        meet_id = _to_int(payload.get("meet_id"))
+        seq = _to_int(payload.get("seq"))
+        aid = _to_int(payload.get("athlete_id"))
+        hid = _to_int(payload.get("height_id"))
+        result = payload.get("result", "")
+
+        ok, reason = _record_score(meet_id, seq, aid, hid, result)
+        body = {"ok": ok, "state": state_json(build_state())}
+        if ok:
+            body["recorded"] = {
+                "seq": seq,
+                "athlete_id": aid,
+                "height_id": hid,
+                "result": result,
+                "result_label": RESULT_LABELS[result],
+            }
+        else:
+            body["reason"] = reason
+        return jsonify(body)
+
+    def _record_score(meet_id, seq, aid, hid, result):
+        """在写事务内核对场次+叫号并入账，返回 (是否入账, 拒因/None)。
+
+        核对全部以事务生效瞬间的赛况为准：场次号、笔号、选手、杆高
+        有一项不吻合即回滚，保证每次叫号只收一笔、旧场在途笔一律退回。
+        """
+        if result not in RESULTS:
+            return False, "无效的试跳结果"
         db = dbmod.begin_immediate()
         try:
+            cur_meet = dbmod.get_meet_id(db)
+            if meet_id != cur_meet:
+                db.execute("ROLLBACK")
+                if meet_id is None:
+                    return False, "缺少场次编号，请刷新页面后再记分"
+                return False, (
+                    "场次已对不上：该笔属于第 %d 场，清空重开后当前为第 %d 场，"
+                    "这笔记分（含可能的本页预填）已丢弃，请按当前叫号重新录入"
+                    % (meet_id, cur_meet)
+                )
             state = _snapshot(db)
             rep = replay(state["athletes"], state["heights"], state["attempts"])
             conflict = _check_call(rep, seq, aid, hid)
             if conflict:
                 db.execute("ROLLBACK")
-                flash(conflict, "error")
-                return redirect(url_for("index"))
+                return False, conflict
             db.execute(
                 "INSERT INTO attempt(athlete_id, height_id, result) VALUES (?, ?, ?)",
                 (aid, hid, result),
             )
             db.execute("COMMIT")
+            return True, None
         except Exception:
             _safe_rollback(db)
             raise
-        flash("已记录：%s —— %s" % (_call_desc(aid, hid), RESULT_LABELS[result]), "ok")
-        return redirect(url_for("index"))
 
     @app.route("/correct", methods=["POST"])
     def correct():
+        meet_id = _to_int(request.form.get("meet_id"))
         seq = _to_int(request.form.get("seq"))
         new_result = request.form.get("result", "")
         if new_result not in RESULTS:
@@ -152,6 +269,15 @@ def create_app(database=None):
 
         db = dbmod.begin_immediate()
         try:
+            cur_meet = dbmod.get_meet_id(db)
+            if meet_id != cur_meet:
+                db.execute("ROLLBACK")
+                flash(
+                    "场次已对不上：该改判来自第 %s 场，清空重开后当前为第 %d 场，"
+                    "已丢弃；请刷新页面" % (meet_id if meet_id is not None else "未知", cur_meet),
+                    "error",
+                )
+                return redirect(url_for("index"))
             state = _snapshot(db)
             target = next(
                 (a for a in state["attempts"] if a["seq"] == seq), None
@@ -212,26 +338,7 @@ def create_app(database=None):
 
     @app.route("/api/state")
     def api_state():
-        st = build_state()
-        rep = st["replay"]
-        cur = rep["current"]
-        return jsonify(
-            {
-                "ready": st["ready"],
-                "finished": rep["finished"],
-                "seq": rep["seq"],
-                "current": None
-                if cur is None
-                else {
-                    "athlete_id": cur.athlete_id,
-                    "height_id": cur.height_id,
-                    "athlete": st["a_map"][cur.athlete_id]["name"],
-                    "height": st["h_map"][cur.height_id]["value"],
-                },
-                "strike": rep["strike"],
-                "alive": sorted(rep["alive"]),
-            }
-        )
+        return jsonify(state_json(build_state()))
 
     # ---------- 辅助 ----------
 
@@ -260,8 +367,8 @@ def create_app(database=None):
             )
         if aid != cur.athlete_id or hid != cur.height_id:
             return (
-                "叫号已变更：当前应叫 %s（%s），请刷新页面后再记分"
-                % (_call_desc(cur.athlete_id, cur.height_id),)
+                "叫号已变更：当前应叫 %s，请刷新页面后再记分"
+                % _call_desc(cur.athlete_id, cur.height_id)
             )
         return None
 
